@@ -23,9 +23,22 @@ app.controller("gamesCtrl", function($scope) {
 </body>
 </html>
 
-How to Run:
-Save as index.html
-Open index.html in a browser
+How to Run (Linux):
+NO installation needed - AngularJS is loaded from the internet (CDN)
+by the <script src="https://ajax.googleapis.com/..."> line.
+
+STEP 1: Save the code above as index.html
+   gedit index.html   -> paste the code -> save
+
+STEP 2: Open it in a browser
+   firefox index.html
+   (or: xdg-open index.html   or double-click the file)
+
+If the page shows {{ }} instead of values, the CDN did not load (no internet).
+Fix: download AngularJS once and use the local copy:
+   wget https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js
+   then change the script line in index.html to:
+   <script src="angular.min.js"></script>
 
 ============================================================================================
 VIVA QUESTIONS & ANSWERS  [for this question]

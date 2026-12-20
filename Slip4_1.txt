@@ -31,9 +31,22 @@ app.controller("studentCtrl", function($scope) {
 </body>
 </html>
 
-How to Run:
-Save as index.html
-Open index.html in a browser
+How to Run (Linux):
+NO installation needed - AngularJS is loaded from the internet (CDN)
+by the <script src="https://ajax.googleapis.com/..."> line.
+
+STEP 1: Save the code above as index.html
+   gedit index.html   -> paste the code -> save
+
+STEP 2: Open it in a browser
+   firefox index.html
+   (or: xdg-open index.html   or double-click the file)
+
+If the page shows {{ }} instead of values, the CDN did not load (no internet).
+Fix: download AngularJS once and use the local copy:
+   wget https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js
+   then change the script line in index.html to:
+   <script src="angular.min.js"></script>
 
 ============================================================================================
 VIVA QUESTIONS & ANSWERS  [for this question]
@@ -46,5 +59,5 @@ VIVA QUESTIONS & ANSWERS  [for this question]
    A: Angular tracks items by value by default, so duplicate primitive values in the array can throw a 'Duplicates in a repeater' error; using 'track by $index' avoids it.
 
 3. Q: How would you filter the ng-repeat list, e.g., only marks > 80?
-   A: By adding an Angular filter expression: ng-repeat="student in students | filter:{marks:'>80'}" or a custom $filter in the controller.
+   A: Write a predicate function in the controller, e.g. $scope.above80 = function(s){ return s.marks > 80; }; and use ng-repeat="student in students | filter:above80". (Note: filter:{marks:'>80'} does NOT work, because AngularJS's built-in filter does text matching, not numeric comparison.)
 

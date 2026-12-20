@@ -28,10 +28,60 @@ export class AppComponent {
   pageData = 'Name: Rohan, Age: 21';
 }
 
-How to Run:
-ng new demo-app, cd demo-app
-Save code as src/app/app.component.ts
-ng serve, open http://localhost:4200
+How to Run (Linux):
+STEP 1: Install Node.js and npm (internet needed)
+   First check:  node -v
+   If it already shows v18 / v20 or higher, skip to STEP 2.
+
+   Ubuntu / Debian:
+      sudo apt update
+      sudo apt install -y curl
+      curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+      sudo apt install -y nodejs
+
+   Fedora / RHEL / CentOS:
+      sudo dnf install -y nodejs npm
+
+   Verify:
+      node -v        (should show v20.x)
+      npm -v
+
+STEP 2: Install Angular CLI version 17 (this code is written for Angular 17)
+   sudo npm install -g @angular/cli@17
+   ng version     (should show Angular CLI: 17.x)
+
+STEP 3: Create a new Angular project
+   ng new demo-app --no-standalone --routing=false --style=css --ssr=false
+   (If it asks "share pseudonymous usage data", type N and press Enter)
+   cd demo-app
+
+   NOTE: --no-standalone is compulsory. Without it Angular creates a different
+   file structure and this code will give errors.
+
+STEP 4: Put the code in the project (3 files)
+   a) Create src/app/display-data.component.ts
+      gedit src/app/display-data.component.ts
+      Paste the FIRST code block above (DisplayDataComponent), save.
+
+   b) Open src/app/app.component.ts
+      Delete everything, paste the LAST code block above (AppComponent), save.
+      (The single <app-display-data ...> line in the middle only shows how
+       the component is used; it is already inside AppComponent's template.)
+
+   c) Open src/app/app.module.ts and register the new component:
+      add this import line at the top:
+         import { DisplayDataComponent } from './display-data.component';
+      and change declarations to:
+         declarations: [
+           AppComponent,
+           DisplayDataComponent
+         ],
+      save.
+
+STEP 5: Run the application
+   ng serve -o
+   (or: ng serve   and then open http://localhost:4200 in the browser)
+   Stop the server with Ctrl+C
 
 ============================================================================================
 VIVA QUESTIONS & ANSWERS  [for this question]

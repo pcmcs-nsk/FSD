@@ -15,9 +15,37 @@ server.listen(3000, () => {
     console.log('Server listening on port 3000');
 });
 
-How to Run:
-Save as app.js
-node app.js
+How to Run (Linux):
+STEP 1: Install Node.js and npm (internet needed)
+   First check:  node -v
+   If it already shows v18 / v20 or higher, skip to STEP 2.
+
+   Ubuntu / Debian:
+      sudo apt update
+      sudo apt install -y curl
+      curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+      sudo apt install -y nodejs
+
+   Fedora / RHEL / CentOS:
+      sudo dnf install -y nodejs npm
+
+   Verify:
+      node -v        (should show v20.x)
+      npm -v
+
+STEP 2: Save the code above as app.js
+   gedit app.js   -> paste the code -> save
+   (No npm install needed - 'http' is built into Node.js)
+
+STEP 3: Start the server
+   node app.js
+   Output: Server listening on port 3000
+
+STEP 4: Test it
+   Open http://localhost:3000 in the browser
+   (or in a second terminal: curl http://localhost:3000)
+   Output: Hello, this is a simple Node.js server!
+   Stop the server with Ctrl+C
 
 ============================================================================================
 VIVA QUESTIONS & ANSWERS  [for this question]

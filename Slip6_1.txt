@@ -12,7 +12,8 @@ let products = [];
 let nextId = 1;
 
 app.post('/products', (req, res) => {
-    const product = { id: nextId++, name: req.body.name, price: req.body.price };
+    const body = req.body || {};
+    const product = { id: nextId++, name: body.name, price: body.price };
     products.push(product);
     res.status(201).json(product);
 });
@@ -31,10 +32,47 @@ app.listen(3000, () => {
     console.log('Server running on port 3000');
 });
 
-How to Run:
-Save as app.js
-npm install express
-node app.js
+How to Run (Linux):
+STEP 1: Install Node.js and npm (internet needed)
+   First check:  node -v
+   If it already shows v18 / v20 or higher, skip to STEP 2.
+
+   Ubuntu / Debian:
+      sudo apt update
+      sudo apt install -y curl
+      curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+      sudo apt install -y nodejs
+
+   Fedora / RHEL / CentOS:
+      sudo dnf install -y nodejs npm
+
+   Verify:
+      node -v        (should show v20.x)
+      npm -v
+
+STEP 2: Create a project folder and install Express
+   mkdir express-app
+   cd express-app
+   npm init -y
+   npm install express
+
+STEP 3: Save the code above as app.js inside express-app
+   gedit app.js   -> paste the code -> save
+
+STEP 4: Start the server
+   node app.js
+   Output: Server running on port 3000
+
+STEP 5: Test it (open a SECOND terminal, keep the server running)
+   Create:
+   curl -X POST http://localhost:3000/products -H "Content-Type: application/json" -d '{"name":"Laptop","price":50000}'
+   Read all:
+   curl http://localhost:3000/products
+   Read one:
+   curl http://localhost:3000/products/1
+   (or open http://localhost:3000/products in the browser)
+
+   Stop the server with Ctrl+C
 
 ============================================================================================
 VIVA QUESTIONS & ANSWERS  [for this question]

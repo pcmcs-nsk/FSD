@@ -20,9 +20,34 @@ async function readFiles(fileNames) {
 
 readFiles(['file1.txt', 'file2.txt', 'file3.txt']);
 
-How to Run:
-Save as app.js
-node app.js
+How to Run (Linux):
+STEP 1: Install Node.js and npm (internet needed)
+   First check:  node -v
+   If it already shows v18 / v20 or higher, skip to STEP 2.
+
+   Ubuntu / Debian:
+      sudo apt update
+      sudo apt install -y curl
+      curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+      sudo apt install -y nodejs
+
+   Fedora / RHEL / CentOS:
+      sudo dnf install -y nodejs npm
+
+   Verify:
+      node -v        (should show v20.x)
+      npm -v
+
+STEP 2: Save the code above as app.js
+   gedit app.js   -> paste the code -> save
+
+STEP 3: Create the 3 input files in the same folder
+   echo "Hello from file 1" > file1.txt
+   echo "Hello from file 2" > file2.txt
+   echo "Hello from file 3" > file3.txt
+
+STEP 4: Run it
+   node app.js
 
 ============================================================================================
 

@@ -25,9 +25,29 @@ console.log(companyById);
 const companyByWorkforce = findCompanyByWorkforce(30);
 console.log(companyByWorkforce);
 
-How to Run:
-Save as script.js
-node script.js
+How to Run (Linux):
+STEP 1: Install Node.js and npm (internet needed)
+   First check:  node -v
+   If it already shows v18 / v20 or higher, skip to STEP 2.
+
+   Ubuntu / Debian:
+      sudo apt update
+      sudo apt install -y curl
+      curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+      sudo apt install -y nodejs
+
+   Fedora / RHEL / CentOS:
+      sudo dnf install -y nodejs npm
+
+   Verify:
+      node -v        (should show v20.x)
+      npm -v
+
+STEP 2: Save the code above as script.js
+   gedit script.js   -> paste the code -> save
+
+STEP 3: Run it
+   node script.js
 
 ============================================================================================
 

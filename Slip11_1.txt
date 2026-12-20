@@ -12,19 +12,61 @@ let movies = [];
 let nextId = 1;
 
 app.post('/movies', (req, res) => {
-    const movie = { id: nextId++, title: req.body.title, genre: req.body.genre, year: req.body.year };
+    const body = req.body || {};
+    const movie = { id: nextId++, title: body.title, genre: body.genre, year: body.year };
     movies.push(movie);
     res.status(201).json(movie);
+});
+
+// to view the created movies in a browser
+app.get('/movies', (req, res) => {
+    res.json(movies);
 });
 
 app.listen(3000, () => {
     console.log('Server running on port 3000');
 });
 
-How to Run:
-Save as app.js
-npm install express
-node app.js
+How to Run (Linux):
+STEP 1: Install Node.js and npm (internet needed)
+   First check:  node -v
+   If it already shows v18 / v20 or higher, skip to STEP 2.
+
+   Ubuntu / Debian:
+      sudo apt update
+      sudo apt install -y curl
+      curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+      sudo apt install -y nodejs
+
+   Fedora / RHEL / CentOS:
+      sudo dnf install -y nodejs npm
+
+   Verify:
+      node -v        (should show v20.x)
+      npm -v
+
+STEP 2: Create a project folder and install Express
+   mkdir express-app
+   cd express-app
+   npm init -y
+   npm install express
+
+STEP 3: Save the code above as app.js inside express-app
+   gedit app.js   -> paste the code -> save
+
+STEP 4: Start the server
+   node app.js
+   Output: Server running on port 3000
+
+STEP 5: Test it (open a SECOND terminal, keep the server running)
+   curl -X POST http://localhost:3000/movies -H "Content-Type: application/json" -d '{"title":"Dangal","genre":"Drama","year":2016}'
+   Output: {"id":1,"title":"Dangal","genre":"Drama","year":2016}
+
+   View all movies:
+   curl http://localhost:3000/movies
+   (or open http://localhost:3000/movies in the browser)
+
+   Stop the server with Ctrl+C
 
 ============================================================================================
 VIVA QUESTIONS & ANSWERS  [for this question]
