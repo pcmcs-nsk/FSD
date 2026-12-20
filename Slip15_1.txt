@@ -1,0 +1,47 @@
+============================================================================================
+SLIP 15  -  QUESTION 1
+============================================================================================
+
+Q.1 Find an emp with a Salary greater than 25000 in the array. (Using find by id method) [13]
+
+const employees = [
+    { id: 1, name: 'Rahul', salary: 22000 },
+    { id: 2, name: 'Priya', salary: 28000 },
+    { id: 3, name: 'Aman', salary: 32000 },
+    { id: 4, name: 'Sneha', salary: 18000 }
+];
+
+function findEmployeeById(id) {
+    return employees.find(emp => emp.id === id);
+}
+
+function findEmployeeBySalary(minSalary) {
+    return employees.find(emp => emp.salary > minSalary);
+}
+
+const empById = findEmployeeById(2);
+console.log(empById);
+
+const empBySalary = findEmployeeBySalary(25000);
+console.log(empBySalary);
+
+How to Run:
+Save as script.js
+node script.js
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: How does Array.prototype.find() work, and how is it different from filter()?
+   A: find() returns the FIRST element that satisfies the callback condition, or undefined if none matches. filter() instead returns a NEW ARRAY of all matching elements.
+
+2. Q: In this slip, two find functions are shown — one by id and one by a numeric threshold. Why two different callbacks?
+   A: findXById uses a strict equality check (item.id === id) to look up a specific record, while findXByThreshold(min) uses a comparison (item.value > min) to find the first record that exceeds a given limit — both use find() but with different predicate logic.
+
+3. Q: What is returned if no record matches the condition?
+   A: find() returns undefined, so console.log would print 'undefined' if nothing in the array satisfies the condition.
+
+4. Q: Could this be solved with a plain for loop instead of find()?
+   A: Yes, but find() is a cleaner, declarative, built-in way to express 'first matching element' without manually managing a loop index and break statement.
+

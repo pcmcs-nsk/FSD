@@ -1,0 +1,51 @@
+============================================================================================
+SLIP 11  -  QUESTION 2
+============================================================================================
+
+Q.2 Create Angular application that print the name of students who play basketball using filter and map method. [13]
+
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `<ul><li *ngFor="let name of basketballPlayers">{{name}}</li></ul>`
+})
+export class AppComponent {
+  students = [
+    { name: 'Arjun', sport: 'Basketball' },
+    { name: 'Meera', sport: 'Cricket' },
+    { name: 'Vikram', sport: 'Basketball' },
+    { name: 'Sara', sport: 'Football' }
+  ];
+
+  basketballPlayers = this.students
+    .filter(student => student.sport === 'Basketball')
+    .map(student => student.name);
+}
+
+How to Run:
+ng new demo-app, cd demo-app
+Save code as src/app/app.component.ts
+ng serve, open http://localhost:4200
+
+============================================================================================
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: What does Array.prototype.filter() do in this component?
+   A: It builds a new array containing only the student objects that satisfy the given condition (e.g., sport === 'Basketball' or percentage >= 85), discarding the rest.
+
+2. Q: Why is .map() chained after .filter()?
+   A: filter() narrows down to the relevant student objects first, and map() then transforms each remaining object into just the value needed for display (the student's name), producing a simple array of strings.
+
+3. Q: What does *ngFor do in the template?
+   A: It is Angular's structural directive that repeats the <li> element once for every name in the resulting array, similar to ng-repeat in AngularJS but using Angular's newer syntax.
+
+4. Q: Is the original 'students' array mutated by filter/map?
+   A: No, both filter() and map() are pure/non-mutating array methods; they return brand-new arrays and leave the original students array unchanged.
+
+5. Q: How would you also show the percentage/sport alongside the name?
+   A: Instead of mapping to just student.name, map to the whole object (or a template string), and update the *ngFor binding to show the extra field, e.g. {{s.name}} - {{s.percentage}}%.
+

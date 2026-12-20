@@ -1,0 +1,50 @@
+============================================================================================
+SLIP 04  -  QUESTION 1
+============================================================================================
+
+Q.1 Fetch the details using ng-repeat in AngularJS [13]
+
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-app="studentApp" ng-controller="studentCtrl">
+<table border="1">
+<tr><th>Roll No</th><th>Name</th><th>Marks</th></tr>
+<tr ng-repeat="student in students">
+<td>{{student.rollNo}}</td>
+<td>{{student.name}}</td>
+<td>{{student.marks}}</td>
+</tr>
+</table>
+<script>
+var app = angular.module("studentApp", []);
+app.controller("studentCtrl", function($scope) {
+    $scope.students = [
+        {rollNo: 1, name: "Amit", marks: 85},
+        {rollNo: 2, name: "Sneha", marks: 92},
+        {rollNo: 3, name: "Rohit", marks: 78}
+    ];
+});
+</script>
+</body>
+</html>
+
+How to Run:
+Save as index.html
+Open index.html in a browser
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: What is the purpose of ng-repeat in a table context?
+   A: It repeats the <tr> row template once for every object in the students/employees array, binding each column to a property of the current item.
+
+2. Q: How can duplicate values in ng-repeat cause issues?
+   A: Angular tracks items by value by default, so duplicate primitive values in the array can throw a 'Duplicates in a repeater' error; using 'track by $index' avoids it.
+
+3. Q: How would you filter the ng-repeat list, e.g., only marks > 80?
+   A: By adding an Angular filter expression: ng-repeat="student in students | filter:{marks:'>80'}" or a custom $filter in the controller.
+

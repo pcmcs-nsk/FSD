@@ -1,0 +1,51 @@
+============================================================================================
+SLIP 05  -  QUESTION 1
+============================================================================================
+
+Q.1 Create a simple Angular component that takes input data and displays it. [13]
+
+import { Component, Input } from '@angular/core';
+
+@Component({
+  selector: 'app-display-data',
+  template: `<div><h3>{{title}}</h3><p>{{data}}</p></div>`
+})
+export class DisplayDataComponent {
+  @Input() title: string = '';
+  @Input() data: string = '';
+}
+
+<app-display-data [title]="'Student Info'" [data]="'Name: Rohan, Age: 21'"></app-display-data>
+
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `<app-display-data [title]="pageTitle" [data]="pageData"></app-display-data>`
+})
+export class AppComponent {
+  pageTitle = 'Student Info';
+  pageData = 'Name: Rohan, Age: 21';
+}
+
+How to Run:
+ng new demo-app, cd demo-app
+Save code as src/app/app.component.ts
+ng serve, open http://localhost:4200
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: What does the @Input() decorator do?
+   A: It marks a class property as a binding target, allowing a parent component to pass data into the child component through a template property binding, e.g. [title]="...".
+
+2. Q: Why do we need @Component metadata (selector/template)?
+   A: The selector tells Angular which custom HTML tag renders this component, and the template defines the component's view (HTML to display, here interpolating title and data).
+
+3. Q: What is the difference between @Input and a normal class property?
+   A: A normal property can only be set inside the class; an @Input() property can also be set from outside, by the parent template, making the component configurable/reusable.
+
+4. Q: How would you make the component re-render when the input changes?
+   A: Since it uses interpolation ({{title}}, {{data}}) bound directly to the @Input properties, Angular's change detection automatically updates the view whenever the parent passes a new value.
+

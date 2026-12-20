@@ -1,0 +1,39 @@
+============================================================================================
+SLIP 05  -  QUESTION 2
+============================================================================================
+
+Q.2 Implement a simple server using Node.js. [13]
+
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Hello, this is a simple Node.js server!');
+});
+
+server.listen(3000, () => {
+    console.log('Server listening on port 3000');
+});
+
+How to Run:
+Save as app.js
+node app.js
+
+============================================================================================
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: What module is used to create the server and why?
+   A: The built-in 'http' module's createServer() method, which lets Node.js handle raw HTTP requests/responses without any external framework.
+
+2. Q: What do req and res represent in the callback?
+   A: req is the incoming HTTP request object (method, URL, headers, body), and res is the response object used to send status code, headers and body back to the client.
+
+3. Q: Why is writeHead called before res.end?
+   A: writeHead sets the HTTP status code and response headers (like Content-Type) before the body is sent; it must be called before any data is written to the response.
+
+4. Q: Is this server multi-threaded?
+   A: No, Node.js is single-threaded with an event loop; it handles concurrent connections asynchronously (non-blocking I/O) rather than spawning a thread per request.
+

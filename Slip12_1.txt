@@ -1,0 +1,51 @@
+============================================================================================
+SLIP 12  -  QUESTION 1
+============================================================================================
+
+Q.1 Write an AngularJS script to print details of Employee (employee name, employee Id, Pin code, address etc.) in tabular form using ng-repeat. [13]
+
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-app="empApp" ng-controller="empCtrl">
+<table border="1">
+<tr><th>Employee Name</th><th>Employee Id</th><th>Pin Code</th><th>Address</th></tr>
+<tr ng-repeat="emp in employees">
+<td>{{emp.name}}</td>
+<td>{{emp.id}}</td>
+<td>{{emp.pin}}</td>
+<td>{{emp.address}}</td>
+</tr>
+</table>
+<script>
+var app = angular.module("empApp", []);
+app.controller("empCtrl", function($scope) {
+    $scope.employees = [
+        {name: "Rahul Sharma", id: "E101", pin: "411001", address: "Pune"},
+        {name: "Priya Desai", id: "E102", pin: "400001", address: "Mumbai"},
+        {name: "Aman Khan", id: "E103", pin: "411045", address: "Pune"}
+    ];
+});
+</script>
+</body>
+</html>
+
+How to Run:
+Save as index.html
+Open index.html in a browser
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: What is the purpose of ng-repeat in a table context?
+   A: It repeats the <tr> row template once for every object in the students/employees array, binding each column to a property of the current item.
+
+2. Q: How can duplicate values in ng-repeat cause issues?
+   A: Angular tracks items by value by default, so duplicate primitive values in the array can throw a 'Duplicates in a repeater' error; using 'track by $index' avoids it.
+
+3. Q: How would you filter the ng-repeat list, e.g., only marks > 80?
+   A: By adding an Angular filter expression: ng-repeat="student in students | filter:{marks:'>80'}" or a custom $filter in the controller.
+

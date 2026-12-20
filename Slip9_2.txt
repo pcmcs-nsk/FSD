@@ -1,0 +1,58 @@
+============================================================================================
+SLIP 09  -  QUESTION 2
+============================================================================================
+
+Q.2 Create an Express.js application to include middleware for parsing request bodies (e.g., JSON, form data) and validating input data. Send appropriate JSON responses for success and error cases. [13]
+
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+function validateUser(req, res, next) {
+    const { name, email } = req.body;
+    if (!name || !email) {
+        return res.status(400).json({ success: false, message: 'Name and email are required' });
+    }
+    next();
+}
+
+app.post('/users', validateUser, (req, res) => {
+    res.status(201).json({ success: true, message: 'User created successfully', data: req.body });
+});
+
+app.use((err, req, res, next) => {
+    res.status(500).json({ success: false, message: 'Internal server error' });
+});
+
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+
+How to Run:
+Save as app.js
+npm install express
+node app.js
+
+============================================================================================
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: What is the purpose of the validateUser middleware function?
+   A: It runs before the route handler, checks that required fields (name, email) are present in req.body, and either stops the request with a 400 error or calls next() to continue to the actual route handler.
+
+2. Q: Why does next() need to be called inside the middleware?
+   A: Because Express does not automatically move to the next middleware/route; calling next() explicitly hands control to the next function in the chain. Without it, the request would hang.
+
+3. Q: What's the purpose of the error-handling middleware at the end?
+   A: It's a special 4-argument middleware (err, req, res, next) that Express recognizes as an error handler; it catches unexpected errors anywhere in the pipeline and returns a consistent JSON 500 response.
+
+4. Q: Why are both express.json() and express.urlencoded() used?
+   A: express.json() parses JSON request bodies (Content-Type: application/json), while express.urlencoded() parses traditional HTML form submissions (Content-Type: application/x-www-form-urlencoded); using both lets the API accept either format.
+
+5. Q: What status code is sent when validation fails, and why that code?
+   A: 400 Bad Request, which correctly tells the client that the request itself was malformed/incomplete, as opposed to a server-side error (500).
+

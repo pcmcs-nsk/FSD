@@ -1,0 +1,49 @@
+============================================================================================
+SLIP 03  -  QUESTION 2
+============================================================================================
+
+Q.2 Find a company with a workforce greater than 30 in the array (use find by id method) [13]
+
+const companies = [
+    { id: 1, name: 'Infosys', workforce: 250000 },
+    { id: 2, name: 'StartupX', workforce: 15 },
+    { id: 3, name: 'TCS', workforce: 500000 },
+    { id: 4, name: 'SmallBiz', workforce: 8 }
+];
+
+function findCompanyById(id) {
+    return companies.find(company => company.id === id);
+}
+
+function findCompanyByWorkforce(minWorkforce) {
+    return companies.find(company => company.workforce > minWorkforce);
+}
+
+const companyById = findCompanyById(3);
+console.log(companyById);
+
+const companyByWorkforce = findCompanyByWorkforce(30);
+console.log(companyByWorkforce);
+
+How to Run:
+Save as script.js
+node script.js
+
+============================================================================================
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: How does Array.prototype.find() work, and how is it different from filter()?
+   A: find() returns the FIRST element that satisfies the callback condition, or undefined if none matches. filter() instead returns a NEW ARRAY of all matching elements.
+
+2. Q: In this slip, two find functions are shown — one by id and one by a numeric threshold. Why two different callbacks?
+   A: findXById uses a strict equality check (item.id === id) to look up a specific record, while findXByThreshold(min) uses a comparison (item.value > min) to find the first record that exceeds a given limit — both use find() but with different predicate logic.
+
+3. Q: What is returned if no record matches the condition?
+   A: find() returns undefined, so console.log would print 'undefined' if nothing in the array satisfies the condition.
+
+4. Q: Could this be solved with a plain for loop instead of find()?
+   A: Yes, but find() is a cleaner, declarative, built-in way to express 'first matching element' without manually managing a loop index and break statement.
+

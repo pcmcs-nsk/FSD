@@ -1,0 +1,50 @@
+============================================================================================
+SLIP 01  -  QUESTION 1
+============================================================================================
+
+Q.1 Write an AngularJS script for addition of two numbers using ng-init, ng-model & ng-bind. And also demonstrate ng-show, ng-disabled, ng-click directives on button component. [13]
+
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-app="additionApp" ng-controller="additionCtrl" ng-init="num1=0; num2=0; result=0; disableBtn=false">
+<h2>Addition of Two Numbers</h2>
+<input type="number" ng-model="num1">
+<input type="number" ng-model="num2">
+<button ng-click="result = num1 + num2" ng-disabled="disableBtn">Add</button>
+<p ng-bind="result"></p>
+<p ng-show="result > 100">Result is greater than 100</p>
+<input type="checkbox" ng-model="disableBtn"> Disable Add Button
+<script>
+var app = angular.module("additionApp", []);
+app.controller("additionCtrl", function($scope) {
+});
+</script>
+</body>
+</html>
+
+How to Run:
+Save as index.html
+Open index.html in a browser
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: What is ng-init used for, and why is it mostly used for demos only?
+   A: ng-init initializes scope variables directly in the HTML when the page loads. It's handy for quick demos but avoided in real apps because logic should live in the controller, not the view.
+
+2. Q: What is the difference between ng-model and ng-bind?
+   A: ng-model creates a two-way data binding on form elements (input/select/textarea) so the view updates the model and vice versa. ng-bind is a one-way binding that only displays a scope value in the HTML; it does not accept input.
+
+3. Q: How does ng-show differ from ng-if?
+   A: ng-show toggles the CSS 'display' property, so the element always stays in the DOM. ng-if actually adds/removes the element from the DOM, which also destroys/recreates its scope.
+
+4. Q: What does ng-disabled do in this script?
+   A: It binds the disabled attribute of the button to a boolean scope variable (disableBtn), so the button becomes unusable when that variable is true.
+
+5. Q: How does ng-click work internally?
+   A: It registers a DOM click event listener through Angular's event binding, and when fired, evaluates the given Angular expression inside a $scope.$apply(), which also triggers the digest cycle and updates the bound views.
+

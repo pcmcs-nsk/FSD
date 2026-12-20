@@ -1,0 +1,45 @@
+============================================================================================
+SLIP 03  -  QUESTION 1
+============================================================================================
+
+Q.1 Write an AngularJS script to display list of games stored in an array on click of button using ng-click and also demonstrate ng-init, ng-bind directive of AngularJS. [13]
+
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+</head>
+<body ng-app="gamesApp" ng-controller="gamesCtrl" ng-init="showGames=false">
+<button ng-click="showGames=true">Show Games</button>
+<ul ng-show="showGames">
+<li ng-repeat="game in games" ng-bind="game"></li>
+</ul>
+<script>
+var app = angular.module("gamesApp", []);
+app.controller("gamesCtrl", function($scope) {
+    $scope.games = ["Cricket", "Football", "Chess", "Badminton", "Kabaddi"];
+});
+</script>
+</body>
+</html>
+
+How to Run:
+Save as index.html
+Open index.html in a browser
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: Why is ng-repeat used here, and what does it generate?
+   A: ng-repeat clones the <li> element once per item in the games array and creates a new child scope for each clone, so each list item binds to its own 'game' value.
+
+2. Q: How is the list hidden until the button is clicked?
+   A: The showGames scope variable starts false (set in ng-init) so ng-show keeps the <ul> hidden; clicking the button sets showGames=true via ng-click, which makes ng-show display the list.
+
+3. Q: What would happen if ng-repeat is used on an empty array?
+   A: No elements are rendered; ng-repeat simply produces zero clones, but no error occurs.
+
+4. Q: Is the array (games) two-way bound or just displayed?
+   A: It is only displayed (one-way) through ng-bind inside ng-repeat; there is no form control writing back into games.
+

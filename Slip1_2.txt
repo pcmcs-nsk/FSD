@@ -1,0 +1,44 @@
+============================================================================================
+SLIP 01  -  QUESTION 2
+============================================================================================
+
+Q.2 Create a Node.js application that reads data from multiple files asynchronously using promises and async/await [13]
+
+const fs = require('fs').promises;
+
+async function readFiles(fileNames) {
+    try {
+        const results = await Promise.all(fileNames.map(file => fs.readFile(file, 'utf8')));
+        results.forEach((content, index) => {
+            console.log(`Contents of ${fileNames[index]}:`);
+            console.log(content);
+        });
+    } catch (err) {
+        console.error('Error reading files:', err);
+    }
+}
+
+readFiles(['file1.txt', 'file2.txt', 'file3.txt']);
+
+How to Run:
+Save as app.js
+node app.js
+
+============================================================================================
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: Why use fs.promises instead of the callback-based fs API?
+   A: fs.promises returns Promises instead of taking callbacks, which lets us use async/await for cleaner, sequential-looking asynchronous code instead of nested callbacks.
+
+2. Q: What does Promise.all do in this script?
+   A: It runs all the file-read promises concurrently and waits until every one of them resolves (or any one rejects), returning an array of results in the same order as the input array.
+
+3. Q: Why is the code wrapped in try/catch instead of .then()/.catch()?
+   A: Because async/await is used, errors from awaited promises are thrown as exceptions, so try/catch is the natural way to handle rejected promises (e.g., a missing file).
+
+4. Q: What happens if one file in fileNames does not exist?
+   A: Promise.all rejects immediately with that error, so none of the file contents are printed; the catch block logs the error instead.
+

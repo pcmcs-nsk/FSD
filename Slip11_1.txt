@@ -1,0 +1,44 @@
+============================================================================================
+SLIP 11  -  QUESTION 1
+============================================================================================
+
+Q.1 Develop an Express.js application that defines routes for Create operations on a resource (Movie). [13]
+
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+let movies = [];
+let nextId = 1;
+
+app.post('/movies', (req, res) => {
+    const movie = { id: nextId++, title: req.body.title, genre: req.body.genre, year: req.body.year };
+    movies.push(movie);
+    res.status(201).json(movie);
+});
+
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+
+How to Run:
+Save as app.js
+npm install express
+node app.js
+
+============================================================================================
+VIVA QUESTIONS & ANSWERS  [for this question]
+============================================================================================
+
+1. Q: Why is nextId incremented manually instead of using a database auto-increment?
+   A: Because this is an in-memory array (no database), so a simple counter variable is used to generate unique ids for each new record.
+
+2. Q: What HTTP status code is returned on successful creation, and why?
+   A: 201 Created, which is the standard REST status code indicating that a new resource was successfully created on the server.
+
+3. Q: What would happen if a required field like title is missing in the POST body?
+   A: In this basic version, it would just create the record with title: undefined, since no validation middleware is added here.
+
+4. Q: How could you extend this to support GET and DELETE as well?
+   A: By adding a GET route to list/fetch records and a DELETE route using array.filter or splice to remove one by id.
+
