@@ -44,7 +44,7 @@ STEP 1: Install Node.js and npm (internet needed)
       npm -v
 
 STEP 2: Save the code above as script.js
-   gedit script.js   -> paste the code -> save
+   nano script.js   -> paste the code -> save (Ctrl+O, Enter, Ctrl+X)
 
 STEP 3: Run it
    node script.js

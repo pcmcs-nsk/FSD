@@ -52,7 +52,7 @@ STEP 2: Create a project folder and install Express
    npm install express
 
 STEP 3: Save the code above as app.js inside express-app
-   gedit app.js   -> paste the code -> save
+   nano app.js   -> paste the code -> save (Ctrl+O, Enter, Ctrl+X)
 
 STEP 4: Start the server
    node app.js

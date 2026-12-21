@@ -34,7 +34,7 @@ STEP 1: Install Node.js and npm (internet needed)
       npm -v
 
 STEP 2: Save the code above as app.js
-   gedit app.js   -> paste the code -> save
+   nano app.js   -> paste the code -> save (Ctrl+O, Enter, Ctrl+X)
    (No npm install needed - 'http' is built into Node.js)
 
 STEP 3: Start the server

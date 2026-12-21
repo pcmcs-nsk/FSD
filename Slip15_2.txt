@@ -54,7 +54,7 @@ STEP 3: Create a new Angular project
    file structure and this code will give errors.
 
 STEP 4: Put the code in the project
-   Open src/app/app.component.ts  (gedit src/app/app.component.ts)
+   Open src/app/app.component.ts  (nano src/app/app.component.ts)
    Delete everything in it, paste the code above, save.
 
 STEP 5: Run the application

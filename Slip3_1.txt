@@ -27,16 +27,25 @@ How to Run (Linux):
 NO installation needed - AngularJS is loaded from the internet (CDN)
 by the <script src="https://ajax.googleapis.com/..."> line.
 
-STEP 1: Save the code above as index.html
-   gedit index.html   -> paste the code -> save
+STEP 1: Go to the web folder and create the file there
+   cd /var/www/html
+   sudo nano index.html   -> paste the code -> save (Ctrl+O, Enter, Ctrl+X)
+   (sudo is needed because /var/www/html is owned by root)
 
 STEP 2: Open it in a browser
-   firefox index.html
-   (or: xdg-open index.html   or double-click the file)
+   firefox http://localhost/index.html
+   (or type  localhost/index.html  in the browser address bar)
+
+If the page does not open (Apache web server not installed / not running):
+   sudo apt update
+   sudo apt install -y apache2
+   sudo systemctl start apache2
+(Without Apache you can still open the file directly:  firefox /var/www/html/index.html)
 
 If the page shows {{ }} instead of values, the CDN did not load (no internet).
-Fix: download AngularJS once and use the local copy:
-   wget https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js
+Fix: download AngularJS once into the same folder and use the local copy:
+   cd /var/www/html
+   sudo wget https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js
    then change the script line in index.html to:
    <script src="angular.min.js"></script>
 

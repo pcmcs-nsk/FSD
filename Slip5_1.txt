@@ -60,7 +60,7 @@ STEP 3: Create a new Angular project
 
 STEP 4: Put the code in the project (3 files)
    a) Create src/app/display-data.component.ts
-      gedit src/app/display-data.component.ts
+      nano src/app/display-data.component.ts
       Paste the FIRST code block above (DisplayDataComponent), save.
 
    b) Open src/app/app.component.ts

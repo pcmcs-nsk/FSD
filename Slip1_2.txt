@@ -39,7 +39,7 @@ STEP 1: Install Node.js and npm (internet needed)
       npm -v
 
 STEP 2: Save the code above as app.js
-   gedit app.js   -> paste the code -> save
+   nano app.js   -> paste the code -> save (Ctrl+O, Enter, Ctrl+X)
 
 STEP 3: Create the 3 input files in the same folder
    echo "Hello from file 1" > file1.txt
